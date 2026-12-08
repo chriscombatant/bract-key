@@ -1,0 +1,4 @@
+# Only effective when served at an origin root. On a project Pages subpath
+# crawlers ignore this file; the noindex,nofollow meta in index.html is the control.
+User-agent: *
+Disallow: /

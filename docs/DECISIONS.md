@@ -1,0 +1,26 @@
+# Founding copy decisions
+
+- Use **BractKey** as the provisional English name and `bract-key` as the proposed repository slug. The two short words connect a plant part with record identity.
+- Use “Trace botanical names to the material behind them.” as the tagline and site headline.
+- Keep CalyxNote, Sprig Ledger and Sepal Thread as alternatives. Prefer BractKey because “key” describes the lead product’s output.
+- Limit external research to an obvious-conflict web screen for naming. Leave formal clearance and domain and repository availability open.
+- Lead with the catalogue import decision. Position the evidence agent as a second use of the same material identity.
+- Address international technical buyers and scientific reviewers in plain English, with a short Chinese founder summary at the end of the introduction.
+- Describe capabilities prospectively and invite design partners. Omit market analogues, endorsements, customer names and outcome claims.
+- Treat global coverage as the direction of travel. Start testing with English and Chinese names, scientific names and a limited set of supplier catalogues.
+- Give equivalent materials a common canonical ID, distinguish species, part, preparation and specification, and send insufficient records to expert review.
+- Preserve original wording, source, decision reason and version while letting customers retain local item codes.
+- Use “mint” and fictional lettered IDs on the site to isolate species, part and specification differences and show how an incomplete record stays open.
+- Scope evidence review to one family and one question using authorized material. Tie claims to assay, material, result and passage, with applicability decided by an expert.
+- Test annual identity subscriptions, metered API use and embedded software licensing. Test project fees and annual seats for evidence review.
+- Split the 90 days into benchmark design, blind comparison and transfer testing. Reserve whole supplier catalogues and group papers by underlying experiment.
+- Use expert labels and dictionary plus fuzzy matching as the identity benchmark. Pair accepted-match correctness with automatic coverage and count serious false merges separately.
+- Use the proposed 98% correctness, 50% coverage and 30% review-time reduction thresholds as pilot targets in the introduction only.
+- Test evidence quality against manual and general document Q&A workflows with method labels hidden, including contrary findings and a later-paper update.
+- Treat a paid identity pilot, independent software import and willingness to buy evidence monitoring as separate commercial tests.
+- Recruit catalogue owners, software product owners and expert reviewers around a disputed record or a completed review they can share.
+- Use a generic design-partner button with a placeholder destination and an in-page link to the workflow. End the public copy with the supplied stage notice.
+- Deliver Markdown copy and shell-sourceable name assignments in the existing workspace. The slug is a naming handoff for the repository.
+- Accept that `site/robots.txt` cannot sit at the origin root on a project Pages site (`/bract-key/robots.txt` is ignored by crawlers); keep the `noindex,nofollow` meta in `site/index.html` as the effective control and keep the file for a future dedicated origin.
+- Label every field of each diagram example (names as written, decisive detail, ID or review status) in a description list, visible on stacked rows and screen-reader-only at desktop widths.
+- Drop the optional `og:locale` tag; `lang="en"` on the HTML element covers this international English page.

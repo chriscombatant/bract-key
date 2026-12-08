@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>BractKey — Trace botanical names to the material behind them</title>
+  <meta name="description" content="BractKey is developing an API that maps supplier, lab and literature names to traceable botanical ingredient IDs. Early-stage; seeking design partners.">
+  <meta name="theme-color" content="#1f4d3a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BractKey">
+  <meta property="og:title" content="BractKey — Trace botanical names to the material behind them">
+  <meta property="og:description" content="An API in development that maps supplier, lab and literature names to traceable botanical ingredient IDs. Early-stage; seeking design partners.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="BractKey, back to top">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span>BractKey</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#who">Who it’s for</a></li>
+        <li><a href="#why-now">Why now</a></li>
+      </ul>
+      <a class="nav-cta" href="#request-access">Design partners</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Botanical ingredient identity · Early-stage</p>
+          <h1 id="hero-title">Trace botanical names to the material behind them.</h1>
+          <p class="lede">We’re developing an API that maps supplier, lab and literature names to traceable ingredient IDs. Different names can share an ID when the species, plant part and specification agree.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#request-access">Become a design partner</a>
+            <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+          </div>
+        </div>
+        <figure class="specimen" aria-label="Illustrative specimen label">
+          <div class="specimen-card">
+            <p class="specimen-tag">Illustrative record</p>
+            <dl>
+              <div><dt>Name as written</dt><dd>“mint”</dd></div>
+              <div><dt>Species</dt><dd><i>Mentha × piperita</i></dd></div>
+              <div><dt>Plant part</dt><dd>Leaf, dried</dd></div>
+              <div><dt>Specification</dt><dd>Cut and sifted</dd></div>
+            </dl>
+            <p class="specimen-id"><span>Canonical ID</span><code>mint-A</code></p>
+          </div>
+          <figcaption>Fictional example. IDs are illustrative.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="section problem" id="problem" aria-labelledby="problem-title">
+      <div class="wrap narrow">
+        <p class="kicker">The problem</p>
+        <h2 id="problem-title">Would you file both entries under the same ingredient?</h2>
+        <p class="body-lg">A translated name can make a familiar material look new. A supplier can also keep the old name after changing the specification. Whoever imports the catalogue needs a way to tell those cases apart and leave a reason the next person can check.</p>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section how" id="how-it-works" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">From the name as written to a decision you can check.</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>Bring the original record.</h3>
+            <p>Start with the name as written, the source, and any species, part, preparation or specification the source provides.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>Compare candidate materials.</h3>
+            <p>Look up common names, translations and scientific names. Check the details that would make two entries distinct.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>Record the decision.</h3>
+            <p>Return a canonical ID for a supported match. Keep documented differences separate. Flag missing details for expert review and retain the source and reason with each decision.</p>
+          </li>
+        </ol>
+
+        <figure class="diagram" aria-labelledby="diagram-caption">
+          <div class="diagram-head">
+            <span class="badge">Illustrative</span>
+            <p id="diagram-caption">A catalogue entry called “mint”: each example lists the names as written, the decisive detail, and the resulting canonical ID or review status. Fictional records and IDs.</p>
+          </div>
+          <div class="diagram-cols" aria-hidden="true">
+            <span>Names as written</span>
+            <span>Decisive detail</span>
+            <span>ID or review status</span>
+          </div>
+          <ul class="map">
+            <li class="map-row">
+              <dl class="map-fields">
+                <div>
+                  <dt class="field">Names as written</dt>
+                  <dd>
+                    <ul class="names">
+                      <li>PEPPERMINT LF C/S</li>
+                      <li><i>Mentha × piperita</i>, folium, cut</li>
+                      <li>Lab record ‘mint’ (attached spec lists peppermint, dried leaf, cut and sifted)</li>
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="field">Decisive detail</dt>
+                  <dd class="detail">Peppermint · dried leaf · cut and sifted</dd>
+                </div>
+                <div>
+                  <dt class="field">ID or review status</dt>
+                  <dd class="id"><code>mint-A</code></dd>
+                </div>
+              </dl>
+            </li>
+            <li class="map-row">
+              <dl class="map-fields">
+                <div>
+                  <dt class="field">Names as written</dt>
+                  <dd>
+                    <ul class="names">
+                      <li>Spearmint leaf, C/S</li>
+                      <li><i>Mentha spicata</i>, leaf, cut</li>
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="field">Decisive detail</dt>
+                  <dd class="detail">Spearmint · <em>different species</em></dd>
+                </div>
+                <div>
+                  <dt class="field">ID or review status</dt>
+                  <dd class="id"><code>mint-B</code></dd>
+                </div>
+              </dl>
+            </li>
+            <li class="map-row">
+              <dl class="map-fields">
+                <div>
+                  <dt class="field">Names as written</dt>
+                  <dd>
+                    <ul class="names">
+                      <li>Peppermint stem, C/S</li>
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="field">Decisive detail</dt>
+                  <dd class="detail">Peppermint · <em>stem, not leaf</em></dd>
+                </div>
+                <div>
+                  <dt class="field">ID or review status</dt>
+                  <dd class="id"><code>mint-C</code></dd>
+                </div>
+              </dl>
+            </li>
+            <li class="map-row">
+              <dl class="map-fields">
+                <div>
+                  <dt class="field">Names as written</dt>
+                  <dd>
+                    <ul class="names">
+                      <li>Peppermint leaf, fine powder</li>
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="field">Decisive detail</dt>
+                  <dd class="detail">Peppermint · leaf · <em>finely milled</em></dd>
+                </div>
+                <div>
+                  <dt class="field">ID or review status</dt>
+                  <dd class="id"><code>mint-D</code></dd>
+                </div>
+              </dl>
+            </li>
+            <li class="map-row is-open">
+              <dl class="map-fields">
+                <div>
+                  <dt class="field">Names as written</dt>
+                  <dd>
+                    <ul class="names">
+                      <li>mint</li>
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="field">Decisive detail</dt>
+                  <dd class="detail">No species, part or specification given</dd>
+                </div>
+                <div>
+                  <dt class="field">ID or review status</dt>
+                  <dd class="id"><span class="review">Unresolved · expert review</span></dd>
+                </div>
+              </dl>
+            </li>
+          </ul>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Illustrative example — what the accompanying specification says, and the canonical ID it would receive</caption>
+            <thead>
+              <tr><th scope="col">What the accompanying specification says</th><th scope="col">Illustrative canonical ID</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Peppermint, dried leaf, cut and sifted</td><td><code>mint-A</code></td></tr>
+              <tr><td>Spearmint, dried leaf, cut and sifted</td><td><code>mint-B</code></td></tr>
+              <tr><td>Peppermint, dried stem, cut and sifted</td><td><code>mint-C</code></td></tr>
+              <tr><td>Peppermint, dried leaf, finely milled</td><td><code>mint-D</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">A lab record labelled “mint” with the same specification as the first row would map to <code>mint-A</code>. A record containing only “mint” would stay unresolved until the reviewer gets more detail.</p>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="section products" id="products" aria-labelledby="products-title">
+      <div class="wrap">
+        <p class="kicker">Two products</p>
+        <h2 id="products-title">One material identity, two uses.</h2>
+        <div class="cards">
+          <article class="card">
+            <p class="card-tag">First product · In development</p>
+            <h3>Botanical Identity API</h3>
+            <p>Our first product is designed for catalogue imports and record reconciliation. A batch response would connect each accepted name to a material ID and show which source details support the match. Reviewers could see what changed when a decision is revised.</p>
+          </article>
+          <article class="card">
+            <p class="card-tag">Planned</p>
+            <h3>Natural-Product Evidence Review Agent</h3>
+            <p>Which material did the authors actually test? The planned agent would link each claim to the tested material, assay system, measured result and source passage. Your expert would judge whether the finding applies to your material and record why.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who it's for -->
+    <section class="section who" id="who" aria-labelledby="who-title">
+      <div class="wrap">
+        <p class="kicker">Who it’s for</p>
+        <h2 id="who-title">Teams that own the record and answer for it.</h2>
+        <ul class="audience">
+          <li>
+            <h3>Supplement contract manufacturers and botanical extract suppliers</h3>
+            <p>Reconciling supplier item codes with internal ingredient records.</p>
+          </li>
+          <li>
+            <h3>Laboratory information management system (LIMS) and formulation software vendors</h3>
+            <p>Bringing those identity decisions into the tools their customers use.</p>
+          </li>
+          <li>
+            <h3>Botanical-drug biotechs, ingredient suppliers and scientific or regulatory affairs teams</h3>
+            <p>Deciding which studies belong in a material review.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Why now -->
+    <section class="section why" id="why-now" aria-labelledby="why-title">
+      <div class="wrap narrow">
+        <p class="kicker">Why now</p>
+        <h2 id="why-title">A closer read across languages.</h2>
+        <p class="body-lg">Multilingual search can surface candidate names and relevant passages for inspection. A material specialist can then focus on the decisive detail, such as which part of the plant a supplier processed or a researcher tested.</p>
+      </div>
+    </section>
+
+    <!-- Design partners CTA -->
+    <section class="section cta" id="request-access" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta-panel">
+          <p class="kicker">Design partners</p>
+          <h2 id="cta-title">Bring a catalogue or a review question.</h2>
+          <p class="body-lg">We’re looking for teams with records they can share and an expert who knows the material. We’d like to run a blind comparison with your current workflow and examine the disagreements together.</p>
+          <!-- TODO: replace with real contact before launch -->
+          <a class="btn btn-primary" href="#request-access">Become a design partner</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand"><img src="favicon.svg" alt="" width="22" height="22"> BractKey</p>
+      <p>Early-stage. Provisional name. Not yet launched.</p>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
