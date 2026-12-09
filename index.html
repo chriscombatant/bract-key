@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>BractKey — Trace botanical names to the material behind them</title>
-  <meta name="description" content="BractKey is developing an API that maps supplier, lab and literature names to traceable botanical ingredient IDs. Early-stage; seeking design partners.">
+  <title>BractKey — Identity and traceability for botanical-material exports</title>
+  <meta name="description" content="BractKey is an early-stage effort to give each botanical material shipment a traceable identity that an exporter, an overseas buyer and a lab can all use. Starting with TCM and botanical-material exporters. Seeking design partners.">
   <meta name="theme-color" content="#1f4d3a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BractKey">
-  <meta property="og:title" content="BractKey — Trace botanical names to the material behind them">
-  <meta property="og:description" content="An API in development that maps supplier, lab and literature names to traceable botanical ingredient IDs. Early-stage; seeking design partners.">
+  <meta property="og:title" content="BractKey — Identity and traceability for botanical-material exports">
+  <meta property="og:description" content="Does this shipment match the material ordered, and which test report belongs to this lot? An early-stage identity and traceability service starting with TCM and botanical-material exporters.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -24,271 +24,476 @@
         <span>BractKey</span>
       </a>
       <ul class="nav-links">
+        <li><a href="#problem">Problem</a></li>
         <li><a href="#how-it-works">How it works</a></li>
-        <li><a href="#products">Products</a></li>
+        <li><a href="#product">Product</a></li>
         <li><a href="#who">Who it’s for</a></li>
-        <li><a href="#why-now">Why now</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#why-tcm">Why TCM</a></li>
+        <li><a href="#market">Market</a></li>
       </ul>
       <a class="nav-cta" href="#request-access">Design partners</a>
     </nav>
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- ============ Hero ============ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-text">
-          <p class="eyebrow">Botanical ingredient identity · Early-stage</p>
-          <h1 id="hero-title">Trace botanical names to the material behind them.</h1>
-          <p class="lede">We’re developing an API that maps supplier, lab and literature names to traceable ingredient IDs. Different names can share an ID when the species, plant part and specification agree.</p>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Partner preview · Pre-launch · Design-partner stage</p>
+          <h1 id="hero-title">A traceable identity for every botanical material that crosses a border.</h1>
+          <p class="lede">BractKey is building a shared record that tells an exporter, an overseas buyer and a lab which species, plant part, preparation and specification a shipment — and its test report — actually refer to.</p>
+          <p class="lede-sub">We plan to start with traditional Chinese medicine (TCM) and botanical-material traders exporting decoction pieces, extracts and raw herbs to the EU, the US, Southeast Asia, Japan and Korea.</p>
           <div class="actions">
+            <!-- TODO: replace with real contact before launch -->
             <a class="btn btn-primary" href="#request-access">Become a design partner</a>
-            <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+            <a class="btn btn-ghost" href="#roadmap">See the staged roadmap</a>
           </div>
         </div>
-        <figure class="specimen" aria-label="Illustrative specimen label">
-          <div class="specimen-card">
-            <p class="specimen-tag">Illustrative record</p>
-            <dl>
-              <div><dt>Name as written</dt><dd>“mint”</dd></div>
-              <div><dt>Species</dt><dd><i>Mentha × piperita</i></dd></div>
-              <div><dt>Plant part</dt><dd>Leaf, dried</dd></div>
-              <div><dt>Specification</dt><dd>Cut and sifted</dd></div>
-            </dl>
-            <p class="specimen-id"><span>Canonical ID</span><code>mint-A</code></p>
-          </div>
-          <figcaption>Fictional example. IDs are illustrative.</figcaption>
+
+        <figure class="question-card" aria-labelledby="question-caption">
+          <p class="qc-tag">Example question for a proposed pilot</p>
+          <blockquote class="qc-quote">
+            <p>“Does this lot match the processed material we bought last time — and which report goes with it?”</p>
+          </blockquote>
+          <ul class="qc-chips" aria-label="What the answer must establish">
+            <li>Species</li>
+            <li>Plant part</li>
+            <li>Raw or prepared</li>
+            <li>Specification</li>
+            <li>Lot ↔ report</li>
+          </ul>
+          <figcaption id="question-caption">An example of the question a pilot would test. The proposed answer is one bilingual record per order.</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Problem -->
+    <!-- ============ Problem ============ -->
     <section class="section problem" id="problem" aria-labelledby="problem-title">
-      <div class="wrap narrow">
-        <p class="kicker">The problem</p>
-        <h2 id="problem-title">Would you file both entries under the same ingredient?</h2>
-        <p class="body-lg">A translated name can make a familiar material look new. A supplier can also keep the old name after changing the specification. Whoever imports the catalogue needs a way to tell those cases apart and leave a reason the next person can check.</p>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">The problem</p>
+          <h2 id="problem-title">Botanical trade runs on names. Buyers need identities.</h2>
+          <p class="body-lg">Our working hypothesis, which the pilot will investigate: an export desk often answers the same identity questions again for repeat orders, by email and spreadsheet, against a deadline, and the answer may not carry over to the next buyer.</p>
+        </div>
+
+        <ol class="pain-grid">
+          <li class="pain">
+            <span class="pain-num" aria-hidden="true">01</span>
+            <h3>Same name, different species</h3>
+            <p>A shared Chinese or translated trade name can hide several candidate species or plant parts. Two offers can look identical on paper.</p>
+          </li>
+          <li class="pain">
+            <span class="pain-num" aria-hidden="true">02</span>
+            <h3>Prepared versus raw</h3>
+            <p>A processing (<i>paozhi</i>) term can disappear between the purchase order and the English catalogue, and a processor may keep the same item code after changing to a prepared form.</p>
+          </li>
+          <li class="pain">
+            <span class="pain-num" aria-hidden="true">03</span>
+            <h3>Different markets, different references</h3>
+            <p>Markets use different names, pharmacopoeias, editions and acceptance criteria. A buyer asks for “the monograph” without saying which text.</p>
+          </li>
+          <li class="pain">
+            <span class="pain-num" aria-hidden="true">04</span>
+            <h3>Compliance documents on a deadline</h3>
+            <p>Specifications, origin and shipment records live in different files owned by different people — processor, trader, lab and buyer.</p>
+          </li>
+          <li class="pain">
+            <span class="pain-num" aria-hidden="true">05</span>
+            <h3>Reports that drift from lots</h3>
+            <p>A certificate of analysis (CoA) can repeat a SKU after a lot split, a relabel or a report correction. Which report belongs to the shipped lot?</p>
+          </li>
+          <li class="pain">
+            <span class="pain-num" aria-hidden="true">06</span>
+            <h3>Overseas buyers ask for proof</h3>
+            <p>Supplement, food and personal-care buyers ask for identity and traceability evidence — and need to know when it later changes.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- How it works -->
+    <!-- ============ How it works ============ -->
     <section class="section how" id="how-it-works" aria-labelledby="how-title">
       <div class="wrap">
-        <p class="kicker">How it works</p>
-        <h2 id="how-title">From the name as written to a decision you can check.</h2>
+        <div class="section-head">
+          <p class="kicker">How it works</p>
+          <h2 id="how-title">From the name as written to a record a buyer can file.</h2>
+        </div>
+
         <ol class="steps">
           <li>
             <span class="step-num" aria-hidden="true">01</span>
-            <h3>Bring the original record.</h3>
-            <p>Start with the name as written, the source, and any species, part, preparation or specification the source provides.</p>
+            <h3>Keep the original wording</h3>
+            <p>Start from the processor’s and trader’s own words — trade name, processing term, specification — side by side with candidate scientific names.</p>
           </li>
           <li>
             <span class="step-num" aria-hidden="true">02</span>
-            <h3>Compare candidate materials.</h3>
-            <p>Look up common names, translations and scientific names. Check the details that would make two entries distinct.</p>
+            <h3>Decide, with a reason</h3>
+            <p>A qualified reviewer records an exact, partial, disputed or unresolved correspondence, with its basis and date. Missing species goes back to the processor.</p>
           </li>
           <li>
             <span class="step-num" aria-hidden="true">03</span>
-            <h3>Record the decision.</h3>
-            <p>Return a canonical ID for a supported match. Keep documented differences separate. Flag missing details for expert review and retain the source and reason with each decision.</p>
+            <h3>Link the lot to its evidence</h3>
+            <p>Connect the dispatch lot, any split or repack, the sampled lot, sample ID and the original and superseding reports.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">04</span>
+            <h3>Release to the buyer</h3>
+            <p>The buyer files the record under its own item code and records its decision. After a later report amendment or identity change, the proposed workflow finds linked receipts, notifies authorized recipients and logs acknowledgements or unresolved deliveries.</p>
           </li>
         </ol>
 
-        <figure class="diagram" aria-labelledby="diagram-caption">
+        <figure class="diagram" aria-labelledby="diagram-title" aria-describedby="diagram-desc">
           <div class="diagram-head">
             <span class="badge">Illustrative</span>
-            <p id="diagram-caption">A catalogue entry called “mint”: each example lists the names as written, the decisive detail, and the resulting canonical ID or review status. Fictional records and IDs.</p>
+            <div>
+              <p class="diagram-title" id="diagram-title">One trade name, four outcomes</p>
+              <p id="diagram-desc">A fictional decoction-piece offer sold under one trade name, “Root X slices”. Each row lists the wording as received, the decisive detail and the resulting identity or review status. All materials, records and IDs are fictional.</p>
+            </div>
           </div>
+
           <div class="diagram-cols" aria-hidden="true">
-            <span>Names as written</span>
+            <span>As received</span>
             <span>Decisive detail</span>
-            <span>ID or review status</span>
+            <span>Identity or status</span>
           </div>
+
           <ul class="map">
             <li class="map-row">
               <dl class="map-fields">
                 <div>
-                  <dt class="field">Names as written</dt>
+                  <dt class="field">As received</dt>
                   <dd>
                     <ul class="names">
-                      <li>PEPPERMINT LF C/S</li>
-                      <li><i>Mentha × piperita</i>, folium, cut</li>
-                      <li>Lab record ‘mint’ (attached spec lists peppermint, dried leaf, cut and sifted)</li>
+                      <li>Root X slices (trade name)</li>
+                      <li>Processor spec: Species A, root, raw slices</li>
                     </ul>
                   </dd>
                 </div>
                 <div>
                   <dt class="field">Decisive detail</dt>
-                  <dd class="detail">Peppermint · dried leaf · cut and sifted</dd>
+                  <dd class="detail">Species A · root · raw</dd>
                 </div>
                 <div>
-                  <dt class="field">ID or review status</dt>
-                  <dd class="id"><code>mint-A</code></dd>
+                  <dt class="field">Identity or status</dt>
+                  <dd class="id"><code>BK-RX-A1</code></dd>
                 </div>
               </dl>
             </li>
             <li class="map-row">
               <dl class="map-fields">
                 <div>
-                  <dt class="field">Names as written</dt>
+                  <dt class="field">As received</dt>
                   <dd>
                     <ul class="names">
-                      <li>Spearmint leaf, C/S</li>
-                      <li><i>Mentha spicata</i>, leaf, cut</li>
+                      <li>Root X slices (same item code)</li>
+                      <li>Processor spec rev. 2: Species A, root, prepared</li>
                     </ul>
                   </dd>
                 </div>
                 <div>
                   <dt class="field">Decisive detail</dt>
-                  <dd class="detail">Spearmint · <em>different species</em></dd>
+                  <dd class="detail">Species A · root · <em>prepared, not raw</em></dd>
                 </div>
                 <div>
-                  <dt class="field">ID or review status</dt>
-                  <dd class="id"><code>mint-B</code></dd>
+                  <dt class="field">Identity or status</dt>
+                  <dd class="id"><code>BK-RX-A2</code> <span class="rel">related to A1 · dated link</span></dd>
                 </div>
               </dl>
             </li>
             <li class="map-row">
               <dl class="map-fields">
                 <div>
-                  <dt class="field">Names as written</dt>
+                  <dt class="field">As received</dt>
                   <dd>
                     <ul class="names">
-                      <li>Peppermint stem, C/S</li>
+                      <li>Root X slices, cut</li>
+                      <li>Second supplier spec: Species B, root, raw</li>
                     </ul>
                   </dd>
                 </div>
                 <div>
                   <dt class="field">Decisive detail</dt>
-                  <dd class="detail">Peppermint · <em>stem, not leaf</em></dd>
+                  <dd class="detail">Species B · <em>different species</em></dd>
                 </div>
                 <div>
-                  <dt class="field">ID or review status</dt>
-                  <dd class="id"><code>mint-C</code></dd>
-                </div>
-              </dl>
-            </li>
-            <li class="map-row">
-              <dl class="map-fields">
-                <div>
-                  <dt class="field">Names as written</dt>
-                  <dd>
-                    <ul class="names">
-                      <li>Peppermint leaf, fine powder</li>
-                    </ul>
-                  </dd>
-                </div>
-                <div>
-                  <dt class="field">Decisive detail</dt>
-                  <dd class="detail">Peppermint · leaf · <em>finely milled</em></dd>
-                </div>
-                <div>
-                  <dt class="field">ID or review status</dt>
-                  <dd class="id"><code>mint-D</code></dd>
+                  <dt class="field">Identity or status</dt>
+                  <dd class="id"><code>BK-RX-B1</code></dd>
                 </div>
               </dl>
             </li>
             <li class="map-row is-open">
               <dl class="map-fields">
                 <div>
-                  <dt class="field">Names as written</dt>
+                  <dt class="field">As received</dt>
                   <dd>
                     <ul class="names">
-                      <li>mint</li>
+                      <li>Root X slices (no specification attached)</li>
                     </ul>
                   </dd>
                 </div>
                 <div>
                   <dt class="field">Decisive detail</dt>
-                  <dd class="detail">No species, part or specification given</dd>
+                  <dd class="detail">No species, part or preparation given</dd>
                 </div>
                 <div>
-                  <dt class="field">ID or review status</dt>
-                  <dd class="id"><span class="review">Unresolved · expert review</span></dd>
+                  <dt class="field">Identity or status</dt>
+                  <dd class="id"><span class="review">Unresolved · back to processor</span></dd>
                 </div>
               </dl>
             </li>
           </ul>
+
+          <div class="chain-wrap">
+            <p class="chain-title" id="chain-title">Lot traceability for <code>BK-RX-A2</code> (illustrative)</p>
+            <ol class="chain" aria-labelledby="chain-title">
+              <li><span class="chain-k">Dispatch lot</span><span class="chain-v">LOT-0000-17</span></li>
+              <li><span class="chain-k">Split / repack</span><span class="chain-v">17-a, 17-b</span></li>
+              <li><span class="chain-k">Sampled lot</span><span class="chain-v">17-a</span></li>
+              <li><span class="chain-k">Lab sample ID</span><span class="chain-v">S-EX-0042</span></li>
+              <li><span class="chain-k">CoA</span><span class="chain-v">R-01 → <strong>R-01b corrected</strong></span></li>
+              <li class="chain-end"><span class="chain-k">Buyer item code</span><span class="chain-v">BUYER-123 · held</span></li>
+            </ol>
+          </div>
+          <figcaption class="diagram-foot">Fictional example. A textual match establishes correspondence between documents; physical identity and custody need evidence tied to the sampled and shipped lot.</figcaption>
         </figure>
-
-        <div class="table-wrap">
-          <table>
-            <caption>Illustrative example — what the accompanying specification says, and the canonical ID it would receive</caption>
-            <thead>
-              <tr><th scope="col">What the accompanying specification says</th><th scope="col">Illustrative canonical ID</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Peppermint, dried leaf, cut and sifted</td><td><code>mint-A</code></td></tr>
-              <tr><td>Spearmint, dried leaf, cut and sifted</td><td><code>mint-B</code></td></tr>
-              <tr><td>Peppermint, dried stem, cut and sifted</td><td><code>mint-C</code></td></tr>
-              <tr><td>Peppermint, dried leaf, finely milled</td><td><code>mint-D</code></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="note">A lab record labelled “mint” with the same specification as the first row would map to <code>mint-A</code>. A record containing only “mint” would stay unresolved until the reviewer gets more detail.</p>
       </div>
     </section>
 
-    <!-- Products -->
-    <section class="section products" id="products" aria-labelledby="products-title">
+    <!-- ============ Product ============ -->
+    <section class="section products" id="product" aria-labelledby="product-title">
       <div class="wrap">
-        <p class="kicker">Two products</p>
-        <h2 id="products-title">One material identity, two uses.</h2>
+        <div class="section-head">
+          <p class="kicker">Product</p>
+          <h2 id="product-title">A proposed export pack and a planned evidence review.</h2>
+        </div>
+
         <div class="cards">
-          <article class="card">
-            <p class="card-tag">First product · In development</p>
-            <h3>Botanical Identity API</h3>
-            <p>Our first product is designed for catalogue imports and record reconciliation. A batch response would connect each accepted name to a material ID and show which source details support the match. Reviewers could see what changed when a decision is revised.</p>
+          <article class="card card-primary">
+            <p class="card-tag"><span class="pill">First</span> Proposed pilot deliverable</p>
+            <h3>Export Identity Pack</h3>
+            <p>For one order, a design partner would receive one bilingual record indexed by the buyer’s own code. It would include:</p>
+            <ul class="ticks">
+              <li>Original wording beside candidate scientific names, part, preparation and specification</li>
+              <li>A dated comparison of the market references a buyer cites: source, publisher, edition, entry</li>
+              <li>Lot → split/repack → sample → original and superseding report</li>
+              <li>Missing items, owners and due dates, shown openly</li>
+              <li>Revision handling: a spelling change keeps the ID, a defining change (such as preparation) creates a related ID with a dated link, and a report amendment updates the lot link without changing the material identity. Affected recipients are notified and acknowledgements or failed deliveries recorded.</li>
+            </ul>
+            <p class="muted">Later: the same identity and revision record as an <strong>Identity &amp; Traceability API</strong> for procurement and lab software (roadmap stage 6).</p>
           </article>
           <article class="card">
-            <p class="card-tag">Planned</p>
-            <h3>Natural-Product Evidence Review Agent</h3>
-            <p>Which material did the authors actually test? The planned agent would link each claim to the tested material, assay system, measured result and source passage. Your expert would judge whether the finding applies to your material and record why.</p>
+            <p class="card-tag"><span class="pill pill-warm">Second</span> Planned</p>
+            <h3>Evidence Review</h3>
+            <p>A commissioned review that asks which material a study actually tested, and keeps the chain visible:</p>
+            <ol class="flow" aria-label="Evidence chain">
+              <li>Claim</li><li>Tested material</li><li>Assay &amp; measured result</li><li>Source passage</li><li>Expert applicability decision</li>
+            </ol>
+            <p class="muted">An expert decides whether a finding applies to the customer’s material — for example, whether an identification assay was run on a raw sample or an extract. BractKey records the reasoning; it makes no claims about what any material does.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Who it's for -->
+    <!-- ============ Who it's for ============ -->
     <section class="section who" id="who" aria-labelledby="who-title">
       <div class="wrap">
-        <p class="kicker">Who it’s for</p>
-        <h2 id="who-title">Teams that own the record and answer for it.</h2>
+        <div class="section-head">
+          <p class="kicker">Who it’s for</p>
+          <h2 id="who-title">Three parties, one shared record.</h2>
+        </div>
         <ul class="audience">
-          <li>
-            <h3>Supplement contract manufacturers and botanical extract suppliers</h3>
-            <p>Reconciling supplier item codes with internal ingredient records.</p>
+          <li class="aud">
+            <p class="aud-role">Intended first payer</p>
+            <h3>Traders &amp; exporters</h3>
+            <p>Decoction-piece specialists, raw-herb consolidators and extract exporters who own repeat overseas orders and answer the buyer’s identity questions today.</p>
+            <p class="aud-job"><strong>Job:</strong> answer a disputed specification once, in a form the buyer accepts and the next order can reuse.</p>
           </li>
-          <li>
-            <h3>Laboratory information management system (LIMS) and formulation software vendors</h3>
-            <p>Bringing those identity decisions into the tools their customers use.</p>
+          <li class="aud">
+            <p class="aud-role">Receives &amp; reuses</p>
+            <h3>Overseas buyers</h3>
+            <p>Supplement, food and flavour, and personal-care ingredient buyers whose QA and procurement teams receive materials from several suppliers.</p>
+            <p class="aud-job"><strong>Job:</strong> map the record to their own item code, record a decision and act on a later correction.</p>
           </li>
-          <li>
-            <h3>Botanical-drug biotechs, ingredient suppliers and scientific or regulatory affairs teams</h3>
-            <p>Deciding which studies belong in a material review.</p>
+          <li class="aud">
+            <p class="aud-role">Connects</p>
+            <h3>Labs &amp; software vendors</h3>
+            <p>Testing labs that return sample IDs, results and amendments, and procurement or lab software that could embed the identity and revision record.</p>
+            <p class="aud-job"><strong>Job:</strong> keep report-to-lot links and identity decisions consistent across systems.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- Why now -->
-    <section class="section why" id="why-now" aria-labelledby="why-title">
-      <div class="wrap narrow">
-        <p class="kicker">Why now</p>
-        <h2 id="why-title">A closer read across languages.</h2>
-        <p class="body-lg">Multilingual search can surface candidate names and relevant passages for inspection. A material specialist can then focus on the decisive detail, such as which part of the plant a supplier processed or a researcher tested.</p>
+    <!-- ============ Roadmap ============ -->
+    <section class="section roadmap" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Staged roadmap</p>
+          <h2 id="roadmap-title">From one export order to a global botanical-materials platform.</h2>
+          <p class="body-lg">Each stage opens only when its entry trigger is met. Every trigger below is a <strong>target to validate</strong>, not an achievement. A missed trigger holds investment in that stage.</p>
+        </div>
+
+        <ol class="stages">
+          <li class="stage is-now">
+            <div class="stage-marker" aria-hidden="true"><span>1</span></div>
+            <div class="stage-body">
+              <p class="stage-status">Now · seeking design partners</p>
+              <h3>Trader &amp; exporter</h3>
+              <p>Fixed-fee identity pack for one order, one material family, one destination.</p>
+              <p class="trigger"><span class="trigger-k">Entry trigger to validate</span> A signed paid pilot, an authorized closed file, a repeat order and a qualified reviewer.</p>
+              <p class="trigger trigger-next"><span class="trigger-k">To move beyond private exporter work</span> Pass identity and lot checks on independent files, and secure a paid trader refresh that covers loaded delivery cost.</p>
+            </div>
+          </li>
+          <li class="stage">
+            <div class="stage-marker" aria-hidden="true"><span>2</span></div>
+            <div class="stage-body">
+              <p class="stage-status">Next</p>
+              <h3>Overseas buyers</h3>
+              <p>Supplements first, then food and flavours, then personal care — each with a sponsoring buyer.</p>
+              <p class="trigger"><span class="trigger-k">Entry trigger to validate</span> The trader authorizes release to a specified recipient, and its buyer agrees to map the record to a local item code and act on a revision. During the stage: observe a receiving decision and a correction on that code.</p>
+              <p class="trigger trigger-next"><span class="trigger-k">To fund buyer subscriptions</span> A separate, later decision: two independent buyers each using records from two independent traders, and at least one signed paid buyer order for continued use.</p>
+            </div>
+          </li>
+          <li class="stage">
+            <div class="stage-marker" aria-hidden="true"><span>3</span></div>
+            <div class="stage-body">
+              <p class="stage-status">Later</p>
+              <h3>Compliance monitoring</h3>
+              <p>Paid tracking of reference-edition and rule changes across a buyer’s portfolio.</p>
+              <p class="trigger"><span class="trigger-k">Entry trigger to validate</span> A regulatory lead funds a dated edition-change replay, with source rights and a destination specialist.</p>
+            </div>
+          </li>
+          <li class="stage">
+            <div class="stage-marker" aria-hidden="true"><span>4</span></div>
+            <div class="stage-body">
+              <p class="stage-status">Later</p>
+              <h3>Testing &amp; certification</h3>
+              <p>Sample coordination from dispatch to result and correction; certificate status only through an independent issuer.</p>
+              <p class="trigger"><span class="trigger-k">Entry trigger to validate</span> Two buyers document recurring test orders and two qualified labs agree to return structured sample IDs, results and amendments.</p>
+            </div>
+          </li>
+          <li class="stage">
+            <div class="stage-marker" aria-hidden="true"><span>5</span></div>
+            <div class="stage-body">
+              <p class="stage-status">Later</p>
+              <h3>Transaction layer</h3>
+              <p>Private requests for quotation where each participant controls what others see.</p>
+              <p class="trigger"><span class="trigger-k">Entry trigger to validate</span> Two independent buyers in the same material family each invite at least two qualified suppliers to private RFQs.</p>
+            </div>
+          </li>
+          <li class="stage is-goal">
+            <div class="stage-marker" aria-hidden="true"><span>6</span></div>
+            <div class="stage-body">
+              <p class="stage-status">Direction of travel</p>
+              <h3>Global botanical-materials platform</h3>
+              <p>More corridors, non-China origins, non-TCM files, and an identity API licensed into procurement and lab software.</p>
+              <p class="trigger"><span class="trigger-k">Entry trigger to validate</span> Two material families sustain positive contribution across two cycles, and a sponsor, a local reviewer, rights and a receiving system are available for a second country pair.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="roadmap-source">Source: BractKey investment working paper, 2026, §3 (proposed targets, not results).</p>
       </div>
     </section>
 
-    <!-- Design partners CTA -->
+    <!-- ============ Why a TCM wedge ============ -->
+    <section class="section why" id="why-tcm" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">The obvious objection</p>
+          <h2 id="why-title">Why a TCM wedge is a global opportunity — and how we’d know if it isn’t.</h2>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-col">
+            <h3>Why start here</h3>
+            <ul class="ticks">
+              <li><strong>The same item code can cover raw and prepared material.</strong> Shared names, raw-versus-prepared forms, edition differences and lot splits all arise in this trade. A record built to handle them should carry over to simpler materials — something we intend to test, not assume.</li>
+              <li><strong>The goods already go global.</strong> The buyers are overseas supplement, food and personal-care companies, so the record is born cross-border.</li>
+              <li><strong>A payer with a reason today.</strong> The exporter could buy an answer for one order even if its customer never joins.</li>
+              <li><strong>Founder access</strong> to traders makes the first paid sale testable rather than assumed.</li>
+            </ul>
+          </div>
+          <div class="why-col why-honest">
+            <h3>What would prove us wrong</h3>
+            <p>The real risk is not niche size; it is whether anyone pays twice. Traders may treat documentation as a cost of sales, and buyers may accept a PDF and move on. Then this is a private documentation business, not a shared identity service.</p>
+            <p><strong>Our test:</strong> carry one approved identity into a non-TCM food, flavour or personal-care file, then into a non-China origin corridor, and measure how much expert work the second recipient saves.</p>
+            <p><strong>Our stop rule (proposed):</strong> by month 12, if no independent overseas buyer has acted on a correction under its own code, <em>or</em> the second recipient needs as much expert time as the first for comparable work, we underwrite only the exporter business. If exporters also decline a repeat refresh that covers delivery cost, we stop subscription expansion and either reprice the project or test the importer as payer. Platform investment returns only after independent paid reuse.</p>
+            <p class="cite">Source: BractKey investment working paper, 2026, §6 (proposed decision rule).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Market context ============ -->
+    <section class="section market" id="market" aria-labelledby="market-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Market context</p>
+          <h2 id="market-title">The goods are moving. The software market is still to be sized.</h2>
+          <p class="callout"><strong>Read with care:</strong> these public figures describe trade flows and adjacent industry size. They are <strong>not</strong> BractKey’s software market, and the series use different taxonomies and years, so they should not be added together. Our exporter software TAM and SAM are not yet sized: that needs counts of distinct paying organizations and verified prices.</p>
+        </div>
+
+        <div class="stats">
+          <article class="stat-card">
+            <h3>China’s TCM-category exports, 2025</h3>
+            <dl class="stat-list">
+              <div><dt>Total</dt><dd>US$5.09bn</dd></div>
+              <div><dt>Medicinal materials &amp; decoction pieces</dt><dd>US$1.25bn</dd></div>
+              <div><dt>Plant extracts</dt><dd>US$2.98bn</dd></div>
+            </dl>
+            <p class="stat-note">The total includes other products; the materials basket includes some non-botanicals.</p>
+            <p class="source">Source: <a href="https://www.cntcm.com.cn/m/content/202602/12/c500706.html" rel="noopener noreferrer">2025 TCM commodity import/export analysis</a>, China Chamber of Commerce for Import &amp; Export of Medicines &amp; Health Products, published in China News of Traditional Chinese Medicine, 2026.</p>
+          </article>
+
+          <article class="stat-card">
+            <h3>Imports of “other plants and parts” (HS 121190), 2023</h3>
+            <dl class="stat-list stat-list-tight">
+              <div><dt>EU</dt><dd>US$669.75m</dd></div>
+              <div><dt>US</dt><dd>US$498.15m</dd></div>
+              <div><dt>Japan</dt><dd>US$273.16m</dd></div>
+              <div><dt>South Korea</dt><dd>US$134.95m</dd></div>
+              <div><dt>Singapore</dt><dd>US$85.63m</dd></div>
+              <div><dt>Malaysia</dt><dd>US$45.16m</dd></div>
+            </dl>
+            <p class="stat-note">Destination-reported imports from the world. One customs code with mixed uses that captures only part of the goods of interest.</p>
+            <p class="source">Source: <a href="https://wits.worldbank.org/trade/comtrade/en/country/ALL/year/2023/tradeflow/Imports/partner/WLD/product/121190" rel="noopener noreferrer">Imports by reporting economy, HS 121190</a>, World Bank WITS / UN Comtrade, 2023.</p>
+          </article>
+
+          <article class="stat-card">
+            <h3>Adjacent industries that receive material records</h3>
+            <dl class="stat-list">
+              <div><dt>US herbal supplement retail sales, 2024</dt><dd>US$13.231bn</dd></div>
+              <div><dt>Chinese TCM industrial revenue, 2023</dt><dd>RMB709.52bn</dd></div>
+              <div><dt>Givaudan’s estimate across flavour/taste, functional/nutrition ingredients, fragrance and beauty (2024 report)</dt><dd>about CHF42bn</dd></div>
+            </dl>
+            <p class="stat-note">Retail, manufacturing and one supplier’s broad market estimate sit at different levels. Shown only to indicate who might receive a material record.</p>
+            <p class="source">Sources: <a href="https://umb.herbalgram.org/media/gqkbi0gy/hg144-hmr.pdf#page=2" rel="noopener noreferrer">HerbalGram 144, Table 1</a>, American Botanical Council, 2025 (includes some fungal products) · <a href="https://zx.zxy.hunanzx.gov.cn/szxapp/1/802/5926/content_1087170.html" rel="noopener noreferrer">TCM quality and industrial development</a>, Study and Research, 2025, citing national industrial statistics · <a href="https://www.givaudan.com/sites/givaudanweb.int/files/2025-01/giv-2024-integrated-report_0.pdf#page=49" rel="noopener noreferrer">2024 Integrated Report</a>, Givaudan, 2025.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Design partners CTA ============ -->
     <section class="section cta" id="request-access" aria-labelledby="cta-title">
       <div class="wrap">
         <div class="cta-panel">
-          <p class="kicker">Design partners</p>
-          <h2 id="cta-title">Bring a catalogue or a review question.</h2>
-          <p class="body-lg">We’re looking for teams with records they can share and an expert who knows the material. We’d like to run a blind comparison with your current workflow and examine the disagreements together.</p>
-          <!-- TODO: replace with real contact before launch -->
-          <a class="btn btn-primary" href="#request-access">Become a design partner</a>
+          <div>
+            <p class="kicker kicker-light">Design partners</p>
+            <h2 id="cta-title">Bring one closed order.</h2>
+            <p class="cta-lede">We are looking for a small number of exporters with a repeat overseas order, and an overseas buyer willing to receive the record. Together we would replay one past identity question — the buyer’s question, the specification, the lot and its report — and agree the scorecard before we start.</p>
+            <ul class="cta-list">
+              <li>A redacted buyer question and the answer you sent</li>
+              <li>A dated specification and the lot’s report</li>
+              <li>A reviewer who knows the material</li>
+            </ul>
+          </div>
+          <div class="cta-action">
+            <!-- TODO: replace with real contact before launch -->
+            <p class="cta-status">Become a design partner: requests will open at launch.</p>
+            <p class="cta-small">Proposed terms: each contributor keeps its files; derived mappings private by default.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -297,7 +502,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p class="footer-brand"><img src="favicon.svg" alt="" width="22" height="22"> BractKey</p>
-      <p>Early-stage. Provisional name. Not yet launched.</p>
+      <p>Early-stage. Provisional name. Not yet launched. Not legal or regulatory advice.</p>
       <p><a href="#top">Back to top</a></p>
     </div>
   </footer>
